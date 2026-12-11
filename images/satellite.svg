@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" height="100%">
+  <defs>
+    <!-- Background Space Gradient -->
+    <radialGradient id="spaceGrad" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#151d38" />
+      <stop offset="45%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#05070d" />
+    </radialGradient>
+
+    <!-- Earth Glow Gradients -->
+    <radialGradient id="earthAtmosphere" cx="80%" cy="120%" r="90%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#0284c7" stop-opacity="0.2" />
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="earthLimb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Gold Foil / MLI Thermal Insulation -->
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="25%" stop-color="#f59e0b" />
+      <stop offset="60%" stop-color="#d97706" />
+      <stop offset="90%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#fde68a" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Solar Cell Silicon Gradient -->
+    <linearGradient id="solarCell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="40%" stop-color="#0369a1" />
+      <stop offset="80%" stop-color="#075985" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+
+    <!-- Solar Panel Shimmer / Glint -->
+    <linearGradient id="panelGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Metallic Body Gradients -->
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="50%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="metalLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Antenna Dish Metallic -->
+    <radialGradient id="dishGrad" cx="38%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="45%" stop-color="#94a3b8" />
+      <stop offset="85%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </radialGradient>
+
+    <!-- Optical Sensor Lens Glow -->
+    <radialGradient id="sensorLens" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="40%" stop-color="#38bdf8" />
+      <stop offset="75%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#082f49" />
+    </radialGradient>
+
+    <!-- Glow Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Embedded CSS for Lifelike Floating & Pulses -->
+    <style>
+      .satellite-group {
+        animation: satFloat 7s ease-in-out infinite;
+        transform-origin: 400px 270px;
+      }
+      @keyframes satFloat {
+        0%, 100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(1.2deg);
+        }
+      }
+      .signal-wave-1 {
+        animation: wavePulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+        transform-origin: 410px 175px;
+      }
+      .signal-wave-2 {
+        animation: wavePulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 0.75s;
+        transform-origin: 410px 175px;
+      }
+      .signal-wave-3 {
+        animation: wavePulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 1.5s;
+        transform-origin: 410px 175px;
+      }
+      @keyframes wavePulse {
+        0% {
+          opacity: 0.9;
+          transform: scale(0.6);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2.2);
+        }
+      }
+      .star-blink {
+        animation: starTwinkle 4s ease-in-out infinite;
+      }
+      .star-blink-alt {
+        animation: starTwinkle 3.2s ease-in-out infinite 1.6s;
+      }
+      @keyframes starTwinkle {
+        0%, 100% { opacity: 0.25; transform: scale(0.85); }
+        50% { opacity: 1; transform: scale(1.3); }
+      }
+      .beacon-blink {
+        animation: beaconGlow 1.8s ease-in-out infinite;
+      }
+      @keyframes beaconGlow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; filter: drop-shadow(0 0 6px #38bdf8); }
+      }
+    </style>
+  </defs>
+
+  <!-- Deep Cosmos Background -->
+  <rect width="800" height="560" rx="16" fill="url(#spaceGrad)" />
+
+  <!-- Constellations / Distant Starfield -->
+  <g id="starfield">
+    <!-- Fine stars -->
+    <circle cx="65" cy="80" r="1" fill="#fff" opacity="0.6" />
+    <circle cx="120" cy="190" r="1.5" fill="#bae6fd" opacity="0.7" />
+    <circle cx="190" cy="70" r="1" fill="#fff" opacity="0.5" />
+    <circle cx="280" cy="140" r="1.2" fill="#fff" opacity="0.6" />
+    <circle cx="340" cy="60" r="1.5" fill="#fde68a" opacity="0.6" />
+    <circle cx="480" cy="95" r="1.2" fill="#bae6fd" opacity="0.5" />
+    <circle cx="560" cy="50" r="1.8" fill="#fff" opacity="0.8" />
+    <circle cx="670" cy="110" r="1" fill="#fff" opacity="0.6" />
+    <circle cx="730" cy="180" r="1.4" fill="#bae6fd" opacity="0.7" />
+    <circle cx="720" cy="65" r="1.2" fill="#fde68a" opacity="0.7" />
+    <circle cx="90" cy="340" r="1" fill="#fff" opacity="0.4" />
+    <circle cx="140" cy="420" r="1.5" fill="#bae6fd" opacity="0.6" />
+    <circle cx="230" cy="480" r="1" fill="#fff" opacity="0.5" />
+    <circle cx="700" cy="410" r="1.2" fill="#fff" opacity="0.6" />
+    <circle cx="750" cy="320" r="1" fill="#bae6fd" opacity="0.5" />
+
+    <!-- Twinkling Cross Stars -->
+    <g class="star-blink" transform="translate(145, 95)">
+      <circle cx="0" cy="0" r="2" fill="#38bdf8" />
+      <path d="M-6,0 L6,0 M0,-6 L0,6" stroke="#bae6fd" stroke-width="0.8" opacity="0.8" />
+    </g>
+    <g class="star-blink-alt" transform="translate(685, 80)">
+      <circle cx="0" cy="0" r="2.2" fill="#fef08a" />
+      <path d="M-8,0 L8,0 M0,-8 L0,8" stroke="#fef08a" stroke-width="0.8" opacity="0.8" />
+    </g>
+    <g class="star-blink" transform="translate(620, 210)">
+      <circle cx="0" cy="0" r="1.5" fill="#a5f3fc" />
+      <path d="M-5,0 L5,0 M0,-5 L0,5" stroke="#bae6fd" stroke-width="0.6" opacity="0.7" />
+    </g>
+    <g class="star-blink-alt" transform="translate(85, 230)">
+      <circle cx="0" cy="0" r="1.8" fill="#fff" />
+      <path d="M-6,0 L6,0 M0,-6 L0,6" stroke="#fff" stroke-width="0.7" opacity="0.7" />
+    </g>
+  </g>
+
+  <!-- Earth Orbital Horizon at Bottom-Right -->
+  <g id="earthHorizon">
+    <ellipse cx="640" cy="720" rx="600" ry="260" fill="url(#earthAtmosphere)" />
+    <!-- Bright Atmospheric Edge -->
+    <path d="M120,560 Q480,440 800,470" fill="none" stroke="url(#earthLimb)" stroke-width="2.5" opacity="0.7" />
+    <path d="M120,560 Q480,440 800,470" fill="none" stroke="#38bdf8" stroke-width="6" opacity="0.15" filter="url(#softGlow)" />
+  </g>
+
+  <!-- Orbital Trajectory Line -->
+  <ellipse cx="400" cy="310" rx="360" ry="140" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6,8" opacity="0.22" transform="rotate(-12, 400, 310)" />
+
+  <!-- SATELLITE MAIN ASSEMBLY -->
+  <g class="satellite-group">
+
+    <!-- Signal Radiations from High-Gain Dish -->
+    <g id="telemetrySignals" opacity="0.85">
+      <ellipse class="signal-wave-1" cx="410" cy="175" rx="32" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28, 410, 175)" />
+      <ellipse class="signal-wave-2" cx="410" cy="175" rx="55" ry="24" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,4" transform="rotate(-28, 410, 175)" />
+      <ellipse class="signal-wave-3" cx="410" cy="175" rx="80" ry="34" fill="none" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,5" transform="rotate(-28, 410, 175)" />
+    </g>
+
+    <!-- LEFT SOLAR PANEL ARRAY WING -->
+    <g id="leftSolarWing">
+      <!-- Articulated Joint Boom -->
+      <path d="M295,270 L345,280 L345,290 L295,280 Z" fill="url(#metalLight)" stroke="#1e293b" stroke-width="1" />
+      <circle cx="340" cy="285" r="4.5" fill="#0284c7" />
+      <circle cx="300" cy="275" r="3.5" fill="#f59e0b" />
+
+      <!-- Wing Frame Structure -->
+      <g transform="rotate(-10, 200, 270)">
+        <!-- Panel 1 (Outer) -->
+        <rect x="70" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <!-- Silicon Cells Grid -->
+        <rect x="74" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="108" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="74" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="108" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="74" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="108" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="74" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="108" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Panel 2 (Middle) -->
+        <rect x="145" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <rect x="149" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="183" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="149" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="183" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="149" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="183" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="149" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="183" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Panel 3 (Inner) -->
+        <rect x="220" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <rect x="224" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="258" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="224" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="258" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="224" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="258" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="224" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="258" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Gold Hinge Joints Between Panels -->
+        <circle cx="142" cy="235" r="3" fill="#f59e0b" />
+        <circle cx="142" cy="305" r="3" fill="#f59e0b" />
+        <circle cx="217" cy="235" r="3" fill="#f59e0b" />
+        <circle cx="217" cy="305" r="3" fill="#f59e0b" />
+
+        <!-- Diagonal Specular Highlight across panels -->
+        <polygon points="70,222 180,222 130,318 70,318" fill="url(#panelGlint)" opacity="0.6" />
+      </g>
+    </g>
+
+    <!-- RIGHT SOLAR PANEL ARRAY WING -->
+    <g id="rightSolarWing">
+      <!-- Articulated Joint Boom -->
+      <path d="M465,280 L515,270 L515,280 L465,290 Z" fill="url(#metalLight)" stroke="#1e293b" stroke-width="1" />
+      <circle cx="470" cy="285" r="4.5" fill="#0284c7" />
+      <circle cx="510" cy="275" r="3.5" fill="#f59e0b" />
+
+      <!-- Wing Frame Structure -->
+      <g transform="rotate(-10, 600, 270)">
+        <!-- Panel 1 (Inner) -->
+        <rect x="520" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <rect x="524" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="556" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="524" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="556" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="524" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="556" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="524" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="556" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Panel 2 (Middle) -->
+        <rect x="595" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <rect x="599" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="631" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="599" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="631" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="599" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="631" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="599" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="631" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Panel 3 (Outer) -->
+        <rect x="670" y="222" width="70" height="96" rx="4" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+        <rect x="674" y="226" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="706" y="226" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="674" y="250" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="706" y="250" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="674" y="274" width="28" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="706" y="274" width="30" height="20" rx="2" fill="url(#solarCell)" />
+        <rect x="674" y="298" width="28" height="16" rx="2" fill="url(#solarCell)" />
+        <rect x="706" y="298" width="30" height="16" rx="2" fill="url(#solarCell)" />
+
+        <!-- Gold Hinge Joints -->
+        <circle cx="592" cy="235" r="3" fill="#f59e0b" />
+        <circle cx="592" cy="305" r="3" fill="#f59e0b" />
+        <circle cx="667" cy="235" r="3" fill="#f59e0b" />
+        <circle cx="667" cy="305" r="3" fill="#f59e0b" />
+
+        <!-- Highlight Shimmer -->
+        <polygon points="520,222 630,222 580,318 520,318" fill="url(#panelGlint)" opacity="0.6" />
+      </g>
+    </g>
+
+    <!-- SATELLITE MAIN BUS (CHASSIS / BODY) -->
+    <g id="mainBus">
+      <!-- Shadow underneath body -->
+      <ellipse cx="405" cy="380" rx="65" ry="12" fill="#000" opacity="0.45" />
+
+      <!-- Rear Propulsion & Thruster Mounts -->
+      <rect x="375" y="365" width="60" height="15" rx="3" fill="url(#metalDark)" />
+      <!-- RCS Thruster Nozzles (Attitude Control) -->
+      <path d="M362,370 L350,378 L350,366 Z" fill="url(#goldFoil)" />
+      <path d="M448,370 L460,378 L460,366 Z" fill="url(#goldFoil)" />
+      <circle cx="349" cy="372" r="2.5" fill="#f59e0b" />
+      <circle cx="461" cy="372" r="2.5" fill="#f59e0b" />
+
+      <!-- Lower Bus: Service / Radiator Section (Titanium Slate) -->
+      <path d="M345,310 L465,310 L455,365 L355,365 Z" fill="url(#metalDark)" stroke="#475569" stroke-width="1.5" />
+      <!-- Radiator Slits -->
+      <line x1="365" y1="322" x2="445" y2="322" stroke="#1e293b" stroke-width="2" />
+      <line x1="365" y1="332" x2="445" y2="332" stroke="#1e293b" stroke-width="2" />
+      <line x1="365" y1="342" x2="445" y2="342" stroke="#1e293b" stroke-width="2" />
+      <line x1="368" y1="352" x2="442" y2="352" stroke="#1e293b" stroke-width="2" />
+
+      <!-- Core Bus: Gold MLI Foil Insulated Module (Hexagonal/Cube look) -->
+      <path d="M335,215 L475,215 L465,310 L345,310 Z" fill="url(#goldFoil)" stroke="#d97706" stroke-width="1.5" />
+      <!-- Thermal Foil Quilt Textures -->
+      <line x1="335" y1="215" x2="465" y2="310" stroke="#fde68a" stroke-width="1" opacity="0.4" />
+      <line x1="475" y1="215" x2="345" y2="310" stroke="#78350f" stroke-width="1" opacity="0.4" />
+      <line x1="405" y1="215" x2="405" y2="310" stroke="#fde68a" stroke-width="1.2" opacity="0.6" />
+      <line x1="340" y1="262" x2="470" y2="262" stroke="#78350f" stroke-width="1.2" opacity="0.6" />
+
+      <!-- Top Deck Plate -->
+      <polygon points="350,185 460,185 475,215 335,215" fill="url(#metalLight)" stroke="#64748b" stroke-width="1.5" />
+
+      <!-- Optical Payload / Star Tracker Camera Sensor -->
+      <circle cx="405" cy="262" r="22" fill="#0f172a" stroke="url(#metalLight)" stroke-width="2.5" />
+      <circle cx="405" cy="262" r="16" fill="url(#sensorLens)" />
+      <circle cx="401" cy="258" r="4" fill="#ffffff" opacity="0.8" />
+      <circle cx="405" cy="262" r="16" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.8" />
+
+      <!-- Secondary Sensors / Horizon Scanners -->
+      <rect x="355" y="235" width="18" height="12" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1" />
+      <circle cx="364" cy="241" r="3.5" fill="#38bdf8" />
+      
+      <rect x="437" y="235" width="18" height="12" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1" />
+      <circle cx="446" cy="241" r="3.5" fill="#38bdf8" />
+
+      <!-- Status Beacon Lights -->
+      <circle class="beacon-blink" cx="340" cy="220" r="3" fill="#38bdf8" />
+      <circle class="beacon-blink" cx="470" cy="220" r="3" fill="#22c55e" />
+
+      <!-- Science / Telemetry Mast (Magnetometer Boom) -->
+      <line x1="445" y1="185" x2="480" y2="120" stroke="url(#metalLight)" stroke-width="2.5" />
+      <circle cx="480" cy="120" r="4.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1" />
+      <line x1="472" y1="135" x2="488" y2="135" stroke="#94a3b8" stroke-width="1.5" />
+    </g>
+
+    <!-- HIGH-GAIN PARABOLIC DISH ANTENNA -->
+    <g id="parabolicDish" transform="rotate(-15, 395, 150)">
+      <!-- Antenna Gimbal / Support Mount -->
+      <path d="M390,185 L395,145 L415,145 L420,185 Z" fill="url(#metalDark)" stroke="#475569" stroke-width="1" />
+      
+      <!-- Back of Dish Shadow -->
+      <ellipse cx="405" cy="130" rx="52" ry="24" fill="#334155" />
+
+      <!-- Parabolic Reflector Face -->
+      <ellipse cx="405" cy="126" rx="50" ry="22" fill="url(#dishGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+      <!-- Interior Dish Contours -->
+      <ellipse cx="405" cy="126" rx="36" ry="15" fill="none" stroke="#64748b" stroke-width="1" opacity="0.7" />
+      <ellipse cx="405" cy="126" rx="20" ry="8" fill="none" stroke="#475569" stroke-width="1" opacity="0.6" />
+
+      <!-- Feed Horn Tripod Struts -->
+      <line x1="375" y1="130" x2="405" y2="92" stroke="#0f172a" stroke-width="1.8" />
+      <line x1="435" y1="130" x2="405" y2="92" stroke="#0f172a" stroke-width="1.8" />
+      <line x1="405" y1="140" x2="405" y2="92" stroke="#0f172a" stroke-width="1.8" />
+
+      <!-- Central Sub-Reflector Feed Horn -->
+      <polygon points="400,92 410,92 407,84 403,84" fill="url(#goldFoil)" stroke="#d97706" stroke-width="1" />
+      <circle cx="405" cy="84" r="3" fill="#fde68a" />
+      <circle cx="405" cy="84" r="6" fill="#38bdf8" opacity="0.3" filter="url(#glow)" />
+    </g>
+
+  </g>
+
+  <!-- Technical Telemetry / Coordinate HUD Graphics (Aviation & Aerospace vibe) -->
+  <g id="aerospaceOverlay" opacity="0.65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace" font-size="11" fill="#94a3b8">
+    <!-- Top-left Telemetry -->
+    <text x="35" y="45" fill="#38bdf8" font-weight="bold" letter-spacing="1.5">SYS: ORBITAL TELEMETRY // ACTIVE</text>
+    <text x="35" y="65">ALT: 540.2 km  |  INC: 97.4° (SSO)</text>
+    <text x="35" y="82">VEL: 7.61 km/s |  ATT: STABLE [3-AXIS]</text>
+    
+    <!-- Reticle corner markers -->
+    <path d="M25,25 L45,25 M25,25 L25,45" stroke="#38bdf8" stroke-width="1.5" fill="none" />
+    <path d="M775,25 L755,25 M775,25 L775,45" stroke="#38bdf8" stroke-width="1.5" fill="none" />
+    <path d="M25,535 L45,535 M25,535 L25,515" stroke="#38bdf8" stroke-width="1.5" fill="none" />
+    <path d="M775,535 L755,535 M775,535 L775,515" stroke="#38bdf8" stroke-width="1.5" fill="none" />
+
+    <!-- Bottom-left Callout -->
+    <text x="35" y="525" fill="#64748b">AUTONOMOUS GUIDANCE &amp; FLIGHT CONTROL</text>
+
+    <!-- Top-right ID -->
+    <text x="765" y="45" text-anchor="end" fill="#f59e0b" font-weight="bold" letter-spacing="1">KENSHINO-SAT 01</text>
+    <text x="765" y="65" text-anchor="end">433.92 MHz // DOWNLINK OK</text>
+  </g>
+</svg>

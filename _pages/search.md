@@ -1,11 +1,11 @@
 ---
 layout: page
-title: Search
+title: Tìm kiếm bài viết
 permalink: /search/
 ---
 
 <div id="search-container">
-    <input type="text" id="search-input" placeholder="Search through the blog posts...">
+    <input type="text" id="search-input" placeholder="Nhập từ khóa tìm kiếm bài viết...">
     <ul id="results-container"></ul>
 </div>
 
@@ -15,7 +15,7 @@ permalink: /search/
     SimpleJekyllSearch({
     searchInput: document.getElementById('search-input'),
     resultsContainer: document.getElementById('results-container'),
-    searchResultTemplate: '<div style="text-align: left !important;"><a href="{url}"><h1 style="text-align:left !important;">{title}</h1></a><span style="text-align:left !important;">{date}</span></div>',
+    searchResultTemplate: '<li><h1><a href="{url}">{title}</a></h1><span>🗓️ {date}</span></li>',
     json: '{{ site.baseurl }}/search.json'
     });
 </script>
