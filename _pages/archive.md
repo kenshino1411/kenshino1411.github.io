@@ -4,29 +4,44 @@ permalink: /archive/
 title: Lưu trữ bài viết
 ---
 
+<div class="archive-page-nav">
+  <a href="{{ site.baseurl }}/">← Về trang chủ</a>
+  <a href="{{ site.baseurl }}/categories/">🏷️ Xem theo chủ đề</a>
+  <a href="{{ site.baseurl }}/search/">🔍 Tìm kiếm bài viết</a>
+</div>
+
 <div id="archives">
-  <section id="archive">
-    <div class="archive-group">
-      {% for post in site.posts %}
-        {% unless post.next %}
-        <ul style="list-style-type: none; padding-left: 0;">
-        {% else %}
-          {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-          {% capture nyear %}{{ post.next.date | date: '%Y' }}{% endcapture %}
-          {% if year != nyear %}
-          </ul>
-          <h2 style="text-align: left; color: #38bdf8; margin-top: 30px; border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding-bottom: 8px;">Năm {{ post.date | date: '%Y' }}</h2>
-          <ul style="list-style-type: none; padding-left: 0;">
-          {% endif %}
-        {% endunless %}
-        <li style="padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-          <a href="{{ site.baseurl }}{{ post.url }}" style="font-weight: 500; font-size: 16px;">
-            {% if post.title and post.title != "" %}{{ post.title }}{% else %}{{ post.excerpt | strip_html }}{% endif %}
-          </a>
-          <span style="color: #94a3b8; font-size: 13px;">🗓️ {{ post.date | date: "%d/%m/%Y" }}</span>
-        </li>
-      {% endfor %}
-      </ul>
+  {% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% if postsByYear.size > 0 %}
+    {% for yearGroup in postsByYear %}
+      <div class="archive-year-group">
+        <h2 class="archive-year-head">📁 Năm {{ yearGroup.name }} <span class="archive-count">({{ yearGroup.items.size }} bài viết)</span></h2>
+        <div class="archive-list">
+          {% for post in yearGroup.items %}
+            <article class="archive-item-card">
+              <div class="archive-item-main">
+                <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+                {% if post.categories.size > 0 %}
+                  <div class="post-tags" style="margin: 8px 0 0 0;">
+                    {% for category in post.categories %}
+                      <a href="{{ site.baseurl }}/categories/#{{ category | slugize }}">#{{ category }}</a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="archive-item-meta">
+                <span class="archive-date">🗓️ {{ post.date | date: "%d/%m/%Y" }}</span>
+                <a href="{{ site.baseurl }}{{ post.url }}" class="archive-read-btn">Đọc bài viết →</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="text-align: center; padding: 40px 20px;">
+      <p style="color: #94a3b8; font-size: 16px;">Hiện chưa có bài viết nào trong kho lưu trữ.</p>
+      <a href="{{ site.baseurl }}/" class="btn btn-primary">← Về trang chủ</a>
     </div>
-  </section>
+  {% endif %}
 </div>

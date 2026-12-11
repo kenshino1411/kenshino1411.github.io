@@ -14,7 +14,7 @@ Trang blog này là nơi mình ghi chép và lưu trữ lại những trải ngh
 Khi nhắc đến nghề lập trình, nhiều người thường nghĩ đến phát triển web, mobile app hay AI trên đám mây. Nhưng đối với kỹ sư điều khiển hệ thống bay (UAV, QuadRotor, vệ tinh, tên lửa đẩy...):
 
 > **Code của bạn điều khiển phần cứng trong thế giới thực.**  
-> Mỗi dòng code đều gắn liền với định luật Newton, ma sát khí động học, nhiễu cảm biến và giới hạn của động cơ servo.
+> Mỗi dòng code đều gắn liền với mô hình Newton–Euler, sự bất định của sai lệch mô hình, sai số cảm biến và giới hạn của cơ cấu chấp hành nên hãy làm nó cẩn thận và tâm huyết. Mình đã từng nhìn sản phẩm rơi ngay trước mắt hay bay thẳng lên trời và rơi xuống như một khúc gỗ  chỉ vì sai lệch một tham số 'X', phát triển sản phẩm trong ngành hàng không vũ trụ chính là hành trình đi tìm 'X' giống tên của SpaceX. 
 
 ```c
 // Ví dụ mô hình điều khiển PID góc nghiêng Roll/Pitch
@@ -41,4 +41,4 @@ Mình sẽ tiếp tục chia sẻ các bài viết kỹ thuật chuyên sâu hơ
 * Cấu trúc phần mềm nhúng điều khiển thời gian thực (RTOS, PX4)
 * Những bài học xương máu trong quá trình bay thử nghiệm (Flight Test)
 
-Rất vui được kết nối cùng các anh em kỹ sư, nhà nghiên cứu và những ai chung niềm đam mê với bầu trời và công nghệ hàng không không gian!
+Rất vui được kết nối cùng các anh em kỹ sư, nhà nghiên cứu và những ai chung niềm đam mê với bầu trời và công nghệ hàng không vũ trụ!
