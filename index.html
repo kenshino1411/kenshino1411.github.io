@@ -2,7 +2,6 @@
 layout: default
 ---
 
-{% if paginator.page == 1 %}
 <section class="hero-banner">
   <div class="hero-satellite-showcase">
     <img src="{{ site.baseurl }}/images/satellite.svg" alt="Vệ tinh và hệ thống điều khiển quỹ đạo không gian" />
@@ -11,28 +10,34 @@ layout: default
   <div class="hero-content">
     <div class="hero-badge">
       <span class="pulse-dot"></span>
-      <span>ORBITAL TELEMETRY // AUTONOMOUS FLIGHT SYSTEMS</span>
+      <span>ORBITAL TELEMETRY // GUIDANCE, NAVIGATION &amp; CONTROL</span>
     </div>
 
-    <h1 class="hero-title">Tuấn Nguyễn <span>(kenshino1411)</span></h1>
-    <p class="hero-tagline">Kỹ sư Điều khiển Tự động &amp; Nghiên cứu Thiết bị Bay Tự hành</p>
+    <h1 class="hero-title">{{ site.name }} <span class="hero-handle">(kenshino1411)</span></h1>
+    <p class="hero-tagline">{{ site.description }} · Autonomous Flight Systems</p>
     
-    <p class="hero-desc">
-      Hơn 10 năm kinh nghiệm trong ngành phát triển mã nguồn và giải thuật cho thiết bị bay tự hành (UAV, Multirotor, Fixed-wing),
-      xử lý dữ liệu định vị, lọc Kalman, thiết kế điều khiển và tối ưu hóa hệ thống nhúng thời gian thực.
-    </p>
+    <div class="hero-desc">
+      <p>
+        Xin chào! Tôi là một <strong>Researcher</strong> và <strong>Developer</strong> với hơn 10 năm kinh nghiệm thực chiến trong ngành phát triển mã nguồn và giải thuật cho các hệ thống bay tự hành (UAV/Multirotor/Fixed-Wing) cũng như hệ thống quỹ đạo không gian.
+      </p>
+      <p>
+        Trọng tâm nghiên cứu chuyên sâu gồm: thiết kế giải thuật dẫn đường chính xác cao (PNT), bộ lọc Kalman mở rộng (EKF), dung hợp cảm biến đa nguồn (IMU, GPS, Star tracker), chẩn đoán &amp; phục hồi lỗi (FDIR), và tối ưu hóa hệ thống nhúng thời gian thực (Real-time C/C++, RTOS, FPGA).
+      </p>
+    </div>
 
     <div class="hero-tags">
-      <span class="hero-tag">🛰️ Satellite Systems</span>
+      <span class="hero-tag">🛰️ Satellite &amp; Orbit</span>
       <span class="hero-tag">🛸 UAV / QuadRotor</span>
-      <span class="hero-tag">⚡ Embedded C/C++</span>
+      <span class="hero-tag">🎯 GNC &amp; PNT</span>
       <span class="hero-tag">📡 Sensor Fusion &amp; EKF</span>
-      <span class="hero-tag">🎯 Guidance &amp; Navigation</span>
-      <span class="hero-tag">⚙️ Control Engineering</span>
+      <span class="hero-tag">⚡ Embedded C/C++</span>
+      <span class="hero-tag">🔧 FPGA / Verilog</span>
+      <span class="hero-tag">🛡️ FDIR Systems</span>
     </div>
 
     <div class="hero-actions">
       <a href="{{ site.baseurl }}/about" class="btn btn-primary">Tìm hiểu về tôi →</a>
+      <a href="#posts-section" class="btn btn-secondary">Xem bài viết</a>
       <a href="https://github.com/kenshino1411" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" style="vertical-align: middle;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub Profile
@@ -40,20 +45,47 @@ layout: default
     </div>
   </div>
 </section>
-{% endif %}
 
-<div class="section-heading">
-  <h2>Bài viết &amp; Ký sự</h2>
-  <span class="post-count">Chia sẻ kiến thức &amp; trải nghiệm</span>
+<!-- Research & Technical Capabilities Grid -->
+<div class="capabilities-grid">
+  <div class="capability-card">
+    <span class="cap-icon">🛰️</span>
+    <h3 style="color: #38bdf8;">Vệ tinh &amp; Quỹ đạo</h3>
+    <p>Mô phỏng động lực học quỹ đạo (LEO/SSO), cảm biến Star tracker, điều khiển tư thế vệ tinh (ADCS) và đường truyền viễn trắc (telemetry downlink).</p>
+  </div>
+
+  <div class="capability-card">
+    <span class="cap-icon">🛸</span>
+    <h3 style="color: #818cf8;">Thiết bị bay tự hành (UAV)</h3>
+    <p>Giải thuật điều khiển bám quỹ đạo cho Multirotor và Fixed-wing, phân bổ lực đẩy (control allocation) và cơ chế fail-safe tự động hạ cánh khẩn cấp.</p>
+  </div>
+
+  <div class="capability-card">
+    <span class="cap-icon">📡</span>
+    <h3 style="color: #fbbf24;">Định vị &amp; Dẫn đường (PNT)</h3>
+    <p>Lọc Kalman mở rộng (EKF), dung hợp cảm biến đa nguồn (IMU, GPS, Barometer, Optical flow) giúp ước lượng trạng thái với độ chính xác cao.</p>
+  </div>
+
+  <div class="capability-card">
+    <span class="cap-icon">⚡</span>
+    <h3 style="color: #34d399;">Hệ thống nhúng &amp; FPGA</h3>
+    <p>Lập trình C/C++ thời gian thực trên ARM Cortex-M/STM32, Linux nhúng, RTOS, thiết kế phần cứng FPGA (Verilog/VHDL) và thuật toán FDIR.</p>
+  </div>
+</div>
+
+<div class="section-heading" id="posts-section">
+  <h2>Bài viết &amp; Ký sự kỹ thuật</h2>
+  <span class="post-count">Kiến thức chuyên sâu &amp; trải nghiệm</span>
 </div>
 
 <div class="posts">
-  {% for post in paginator.posts %}
+  {% assign post_list = paginator.posts | default: site.posts %}
+  {% for post in post_list %}
     <article class="post">
       <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
 
       <div class="post-meta-row">
-        <p class="post_date">{{ post.date | date: "%d/%m/%Y" }}</p>
+        <p class="post_date">🗓️ {{ post.date | date: "%d/%m/%Y" }}</p>
         {% if post.categories.size > 0 %}
           <div class="post-tags" style="margin: 0;">
             {% for category in post.categories %}
@@ -64,10 +96,10 @@ layout: default
       </div>
 
       <div class="entry">
-        {{ post.excerpt }}
+        <p>{{ post.excerpt | strip_html }}</p>
       </div>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Đọc tiếp</a>
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Đọc tiếp bài viết</a>
     </article>
   {% endfor %}
 

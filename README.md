@@ -1,11 +1,11 @@
-# Tuấn Nguyễn (kenshino1411) 🛰️
+# Kenneth Nguyễn (kenshino1411) 🛰️
 > **Aerospace Control Engineer & Autonomous Flight Researcher**  
 > 🌐 Website cá nhân: [kenshino1411.github.io](https://kenshino1411.github.io)
 
 ---
 
 # Thông tin
-Một `researcher` và một `developer` trong hơn 10 năm trong ngành phát triển mã nguồn và giải thuật cho thiết bị bay tự hành (UAV, QuadRotor, bla bla).
+Một `researcher` và một `developer` trong hơn 10 năm trong ngành phát triển mã nguồn và giải thuật cho thiết bị bay tự hành (UAV, QuadRotor, Microsat, bla bla).
 
 # Chém gió
 Văn chém gió được dàn dựng bởi Human và viết linh tinh bởi Gehihi cùi bắp.
