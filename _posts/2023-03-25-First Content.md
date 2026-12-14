@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Ký sự đầu tiên: Bước chân vào ngành kỹ thuật điều khiển bay
+title: "Ký sự đầu tiên: Bước chân vào ngành kỹ thuật điều khiển bay"
 categories: [Engineer, Aviation, Control]
-excerpt: Những dòng chia sẻ đầu tiên về hành trình nghiên cứu và phát triển mã nguồn giải thuật điều khiển thiết bị bay tự hành (UAV/Drone).
+excerpt: "Những dòng chia sẻ đầu tiên về hành trình nghiên cứu và phát triển mã nguồn giải thuật điều khiển thiết bị bay tự hành (UAV/Drone)."
 ---
 
 Xin chào các bạn ghé thăm trang cá nhân của mình! 🛰️
