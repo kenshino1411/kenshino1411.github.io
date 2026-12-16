@@ -14,6 +14,38 @@
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
+    <!-- MathJax 3: LaTeX Math Rendering Engine -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true,
+          processEnvironments: true
+        },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var scripts = document.querySelectorAll('script[type^="math/tex"]');
+        if (scripts.length > 0) {
+          scripts.forEach(function (s) {
+            var isDisplay = s.getAttribute("type").indexOf("mode=display") !== -1;
+            var span = document.createElement(isDisplay ? "div" : "span");
+            span.className = isDisplay ? "math-display" : "math-inline";
+            span.textContent = isDisplay ? "$$" + s.textContent + "$$" : "$" + s.textContent + "$";
+            s.parentNode.replaceChild(span, s);
+          });
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+          }
+        }
+      });
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
     <meta name="theme-color" content="#070b14">
     <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/images/satellite-avatar.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/images/favicon-32x32.png">

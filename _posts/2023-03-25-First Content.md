@@ -14,18 +14,11 @@ Trang blog này là nơi mình ghi chép và lưu trữ lại những trải ngh
 Khi nhắc đến nghề lập trình, nhiều người thường nghĩ đến phát triển web, mobile app hay AI trên đám mây. Nhưng đối với kỹ sư điều khiển hệ thống bay (UAV, QuadRotor, vệ tinh, tên lửa đẩy...):
 
 > **Code của bạn điều khiển phần cứng trong thế giới thực.**  
-> Mỗi dòng code đều gắn liền với mô hình Newton–Euler, sự bất định của sai lệch mô hình, sai số cảm biến và giới hạn của cơ cấu chấp hành nên hãy làm nó cẩn thận và tâm huyết. Mình đã từng nhìn sản phẩm rơi ngay trước mắt hay bay thẳng lên trời và rơi xuống như một khúc gỗ  chỉ vì sai lệch một tham số 'X', phát triển sản phẩm trong ngành hàng không vũ trụ chính là hành trình đi tìm 'X' giống tên của SpaceX. 
+> Mỗi dòng code đều gắn liền với mô hình Newton–Euler, sự bất định của sai lệch mô hình, sai số cảm biến và giới hạn của cơ cấu chấp hành nên hãy làm nó cẩn thận và tâm huyết. Mình đã từng nhìn sản phẩm rơi ngay trước mắt hay một lần bay thẳng lên trời hạ cánh như lá vàng chỉ vì sai lệch nhỏ một tham số 'X', phát triển sản phẩm trong ngành hàng không vũ trụ chính là hành trình đi tìm tham số bất định 'X'.  
 
-```c
-// Ví dụ mô hình điều khiển PID góc nghiêng Roll/Pitch
-float calculate_pid(PID_Controller *pid, float error, float dt) {
-    pid->integral += error * dt;
-    float derivative = (error - pid->prev_error) / dt;
-    pid->prev_error = error;
-    
-    return (pid->Kp * error) + (pid->Ki * pid->integral) + (pid->Kd * derivative);
-}
-```
+Như Niels Bohr đã nói về  tính tất định của vũ trụ và bản chất của thực tại khi tranh luận với Einstein:
+
+`Einstein, đừng bảo Chúa phải làm gì với những viên xúc xắc của Ngài.`
 
 Để một thiết bị bay cất cánh, giữ thăng bằng và bay chính xác theo lộ trình trong điều kiện gió giật, hệ thống cần:
 1. **Ước lượng trạng thái (State Estimation):** Lọc Kalman mở rộng (EKF) để dung hợp dữ liệu con quay hồi chuyển, gia tốc kế, từ kế, khí áp kế và GPS.

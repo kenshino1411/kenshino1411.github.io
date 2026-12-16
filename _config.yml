@@ -67,6 +67,7 @@ kramdown:
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     css_class: 'highlight'
+  math_engine: nil
 
 # Set the Sass partials directory, as we're using @imports
 sass:

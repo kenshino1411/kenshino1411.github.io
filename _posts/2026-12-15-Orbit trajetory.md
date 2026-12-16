@@ -1,11 +1,15 @@
 ---
 layout: post
-title: "Thiết kế quỹ đạo vệ tinh LEO "
+title: "Thiết kế quỹ đạo vệ tinh tầm thấp (LEO)"
 categories: [Satellite, Aerospace, AOCS, Control]
-excerpt: "Khám phá kiến trúc vòng kín, phân hệ cảm biến, cơ cấu chấp hành và các chế độ vận hành cốt lõi của Hệ thống Điều khiển Tư thế và Quỹ đạo Vệ tinh (AOCS)."
+excerpt: "Phân tích cơ học quỹ đạo LEO, các nguồn nhiễu loạn J2 và cản khí quyển, nguyên lý quỹ đạo đồng bộ Mặt Trời (SSO), quỹ đạo lặp vết RGT, quỹ đạo đóng băng và đề xuất kiến trúc chòm vệ tinh giám sát khu vực."
 ---
 
-# THIẾT KẾ QUỸ ĐẠO VỆ TINH TẦM THẤP (LEO)
+Thiết kế quỹ đạo cho vệ tinh tầm thấp (**LEO** - *Low Earth Orbit*) là bước đi nền tảng quyết định hiệu năng tải trọng quan sát, điều kiện năng lượng quang điện, tầm phủ sóng mặt đất và tuổi thọ hoạt động của toàn bộ sứ mệnh không gian.
+
+Bài viết này đi sâu vào phân tích lý thuyết cơ học quỹ đạo, các mô hình nhiễu loạn đặc trưng trong không gian LEO, phương pháp tính toán quỹ đạo đồng bộ Mặt Trời (**SSO**), quỹ đạo lặp vết mặt đất (**RGT**), quỹ đạo đóng băng (*Frozen Orbit*) và kiến trúc chòm vệ tinh hỗn hợp tối ưu cho giám sát khu vực Đông Nam Á & Biển Đông.
+
+---
 
 
 ## 1. Cơ Sở Cơ Học Quỹ Đạo Và Nhiễu Loạn LEO
